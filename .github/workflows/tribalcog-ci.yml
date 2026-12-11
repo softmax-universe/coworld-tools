@@ -43,10 +43,11 @@ jobs:
           if [ "$ARCH" = "aarch64" ]; then NIMBY_ARCH="Arm64"; else NIMBY_ARCH="X64"; fi
           curl -fsSL "https://github.com/treeform/nimby/releases/download/${NIMBY_VERSION}/nimby-Linux-${NIMBY_ARCH}" -o "$HOME/.local/bin/nimby"
           chmod +x "$HOME/.local/bin/nimby"
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
           "$HOME/.local/bin/nimby" use ${NIM_VERSION}
           chmod +x "$HOME/.nimby/nim/bin/"*
-          echo "$HOME/.nimby/nim/bin" >> $GITHUB_PATH
+          echo "$HOME/.nimby/nim/bin" >> "$GITHUB_PATH"
+          # Actions prepends each entry, so add the pinned Nimby last.
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Sync Nim dependencies
         run: nimby sync -g nimby.lock
@@ -75,10 +76,11 @@ jobs:
           if [ "$ARCH" = "aarch64" ]; then NIMBY_ARCH="Arm64"; else NIMBY_ARCH="X64"; fi
           curl -fsSL "https://github.com/treeform/nimby/releases/download/${NIMBY_VERSION}/nimby-Linux-${NIMBY_ARCH}" -o "$HOME/.local/bin/nimby"
           chmod +x "$HOME/.local/bin/nimby"
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
           "$HOME/.local/bin/nimby" use ${NIM_VERSION}
           chmod +x "$HOME/.nimby/nim/bin/"*
-          echo "$HOME/.nimby/nim/bin" >> $GITHUB_PATH
+          echo "$HOME/.nimby/nim/bin" >> "$GITHUB_PATH"
+          # Actions prepends each entry, so add the pinned Nimby last.
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Sync Nim dependencies
         run: nimby sync -g nimby.lock
@@ -110,10 +112,11 @@ jobs:
           if [ "$ARCH" = "aarch64" ]; then NIMBY_ARCH="Arm64"; else NIMBY_ARCH="X64"; fi
           curl -fsSL "https://github.com/treeform/nimby/releases/download/${NIMBY_VERSION}/nimby-Linux-${NIMBY_ARCH}" -o "$HOME/.local/bin/nimby"
           chmod +x "$HOME/.local/bin/nimby"
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
           "$HOME/.local/bin/nimby" use ${NIM_VERSION}
           chmod +x "$HOME/.nimby/nim/bin/"*
-          echo "$HOME/.nimby/nim/bin" >> $GITHUB_PATH
+          echo "$HOME/.nimby/nim/bin" >> "$GITHUB_PATH"
+          # Actions prepends each entry, so add the pinned Nimby last.
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Sync Nim dependencies
         run: nimby sync -g nimby.lock
