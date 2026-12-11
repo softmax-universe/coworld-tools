@@ -23,6 +23,7 @@ jobs:
   check:
     name: Nim Check
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 
@@ -58,6 +59,7 @@ jobs:
   test-nim:
     name: Nim Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: check
     steps:
       - uses: actions/checkout@v4
@@ -91,6 +93,7 @@ jobs:
   test-python:
     name: Python Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: check
     steps:
       - uses: actions/checkout@v4
