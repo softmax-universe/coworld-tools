@@ -406,10 +406,9 @@ concrete before/after. I'd run it as:
    whenever mentalist wants phase-keyed traces; it's additive.
 4. **Deferred:** P6 until a second non-grid game exists.
 
-Each extraction should ship as its own reviewable unit (the lab's operating
-model / Graphite-stack discipline), with crewborg migrated onto the shared
-helper in the same change that introduces it — otherwise the SDK grows a second
-copy instead of removing one.
+Ship each extraction in its own GitHub PR. Stack dependent PRs in order.
+Migrate crewborg to the shared helper in the PR that introduces it so the SDK
+doesn't grow a second copy.
 
 ---
 
